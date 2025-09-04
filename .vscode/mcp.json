@@ -1,0 +1,62 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "github_token",
+      "description": "GitHub Personal Access Token",
+      "password": true
+    },
+    {
+      "type": "promptString",
+      "id": "github_repo_url",
+      "description": "GitHub Repository URL (e.g., https://github.com/username/repo.git)",
+      "default": ""
+    }
+  ],
+  "servers": {
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${input:github_token}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "setupGitHubRemote",
+      "description": "设置GitHub远程仓库",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repoUrl": {
+            "type": "string",
+            "description": "GitHub仓库URL"
+          }
+        },
+        "required": ["repoUrl"]
+      }
+    },
+    {
+      "name": "syncToGitHub",
+      "description": "将本地代码同步到GitHub",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "commitMessage": {
+            "type": "string",
+            "description": "提交信息"
+          }
+        },
+        "required": ["commitMessage"]
+      }
+    }
+  ]
+}
