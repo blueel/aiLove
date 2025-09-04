@@ -56,7 +56,7 @@ const Navigation = () => {
             }}
             title="💡 试试连续点击我..."
           >
-            💕 爱情时光机
+            💕 绾和飞絮的爱情小屋
           </div>
           <div className="hidden md:flex space-x-8">
             <button 
@@ -66,13 +66,13 @@ const Navigation = () => {
             >
               首页
             </button>
-            <button 
+            {/* <button 
               onClick={() => handleNavClick('#timeline')} 
               className="text-muted-foreground hover:text-primary transition-colors duration-300"
               data-testid="nav-timeline"
             >
               时光轴
-            </button>
+            </button> */} {/* 隐藏时光轴导航按钮 */}
             <button 
               onClick={() => handleNavClick('#gallery')} 
               className="text-muted-foreground hover:text-primary transition-colors duration-300"

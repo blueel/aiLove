@@ -15,13 +15,14 @@ export default defineConfig({
           ),
         ]
       : []),
+    // 静态资源处理已整合到Vite默认配置中
   ],
   resolve: {
     alias: {
-      "@": path.resolve(import.meta.dirname, "client", "src"),
-      "@shared": path.resolve(import.meta.dirname, "shared"),
-      "@assets": path.resolve(import.meta.dirname, "attached_assets"),
-    },
+        "@": path.resolve(import.meta.dirname, "client", "src"),
+        "@shared": path.resolve(import.meta.dirname, "shared"),
+        "@assets": path.resolve(import.meta.dirname, "client", "source", "imgs"),
+      },
   },
   root: path.resolve(import.meta.dirname, "client"),
   build: {
@@ -30,8 +31,21 @@ export default defineConfig({
   },
   server: {
     fs: {
-      strict: true,
+      strict: false,
       deny: ["**/.*"],
+      allow: [
+        path.resolve(import.meta.dirname, "source", "music"),
+        path.resolve(import.meta.dirname, "source", "imgs"),
+      ],
     },
+    // 配置静态资源目录
+    publicDir: path.resolve(import.meta.dirname, "client", "source"),
   },
+
+  // 开发服务器配置，允许访问特定的外部目录
+  optimizeDeps: {
+    exclude: [],
+  },
+  // 明确指定需要处理的静态资源类型
+  assetsInclude: ["**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.gif", "**/*.svg"],
 });

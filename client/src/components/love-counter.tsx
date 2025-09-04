@@ -9,7 +9,7 @@ const LoveCounter = () => {
   });
 
   // 设置你们在一起的开始日期 (可以修改为你们的特殊日期)
-  const startDate = new Date('2023-03-14T00:00:00');
+  const startDate = new Date('2025-04-28T00:30:00');
 
   useEffect(() => {
     const calculateTime = () => {

@@ -1,10 +1,22 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { exec } from "child_process";
+import path from "path";
 
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+
+// 提供对client/source/music目录的静态文件访问
+app.use('/source/music', express.static(
+  path.resolve(import.meta.dirname, '..', 'client', 'source', 'music')
+));
+
+// 提供对client/source/imgs目录的静态文件访问
+app.use('/source/imgs', express.static(
+  path.resolve(import.meta.dirname, '..', 'client', 'source', 'imgs')
+));
 
 app.use((req, res, next) => {
   const start = Date.now();
@@ -57,15 +69,32 @@ app.use((req, res, next) => {
   }
 
   // ALWAYS serve the app on the port specified in the environment variable PORT
-  // Other ports are firewalled. Default to 5000 if not specified.
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
+  // Default to 5000 if not specified.
   const port = parseInt(process.env.PORT || '5000', 10);
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
+  
+  // 简化服务器监听配置，避免在某些环境中出现绑定错误
+  server.listen(port, () => {
     log(`serving on port ${port}`);
+    
+    // 自动打开浏览器功能
+    const baseUrl = `http://localhost:${port}`;
+    
+    // 跨平台打开浏览器的命令
+    let openCommand = '';
+    if (process.platform === 'win32') {
+      openCommand = `start ${baseUrl}`;
+    } else if (process.platform === 'darwin') {
+      openCommand = `open ${baseUrl}`;
+    } else {
+      openCommand = `xdg-open ${baseUrl}`;
+    }
+    
+    exec(openCommand, (error) => {
+      if (error) {
+        console.error('无法自动打开浏览器:', error);
+      } else {
+        console.log(`浏览器已打开: ${baseUrl}`);
+      }
+    });
   });
 })();

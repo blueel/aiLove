@@ -2,21 +2,21 @@ const LoveTimeline = () => {
   const timelineItems = [
     {
       title: "初次相遇",
-      date: "2023年3月14日",
+      date: "2025年4月28日",
       description: "在春暖花开的日子里，我们在咖啡馆偶然相遇，从此改变了彼此的命运。",
       position: "left",
       color: "primary"
     },
     {
       title: "第一次约会",
-      date: "2023年3月21日", 
+      date: "2025年5月5日", 
       description: "在樱花飞舞的公园里，我们手牵手漫步，分享彼此的梦想和心声。",
       position: "right",
       color: "secondary"
     },
     {
       title: "爱的告白",
-      date: "2023年4月1日",
+      date: "2025年5月20日",
       description: "在星空下的海边，你说出了那句'我爱你'，让整个世界都变得美好。",
       position: "left", 
       color: "accent"

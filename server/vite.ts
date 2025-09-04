@@ -69,6 +69,7 @@ export async function setupVite(app: Express, server: Server) {
 
 export function serveStatic(app: Express) {
   const distPath = path.resolve(import.meta.dirname, "public");
+  const sourcePath = path.resolve(import.meta.dirname, "..", "client", "source");
 
   if (!fs.existsSync(distPath)) {
     throw new Error(
@@ -76,7 +77,14 @@ export function serveStatic(app: Express) {
     );
   }
 
+  if (!fs.existsSync(sourcePath)) {
+    throw new Error(
+      `Could not find the source directory: ${sourcePath}`,
+    );
+  }
+
   app.use(express.static(distPath));
+  app.use(express.static(sourcePath));
 
   // fall through to index.html if the file doesn't exist
   app.use("*", (_req, res) => {
